@@ -1,0 +1,405 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">8/15/2025</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">10:11:03 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc" class="file"><acronym title="C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc">C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">6</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Waived Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">6</td></tr>
+</table>
+</td>
+</table><a name="IDPYA1ODET13FUGBCSDS0IQZB4QH1KJJFHEQMZL4FAQ155BRF4HSTP"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDIJ5YHP4XQSUVLNDJ5IZ2UHJB0HQADKCIIJAL5MFHLNVLPJBXBHRD">Clearance Constraint (Gap=0.07mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAXSBNJZM1HSKKDIUR0FB4NEHXJC4350EUYEQD4BZ5R5ZLVCVBFOM">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDRCWV44DTLRYRPQ51ABAW32W2SDU2PENY2LQYTTGLMS3PCJGJB0JD">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDF1W04KWFGEOIJ32EH5VJDS55PGMZSSDISMZZCPKTRUBK0TLZJQFG">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDXXNEK0OTZQD1PUR4KQWS24EOVPTHXL1WM35P4GNEBKZNVQC1AAYM">Width Constraint (Min=0.03mm) (Max=0.5mm) (Preferred=0.12mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI24Q5OOJLDGSKY3P0YGB5BGVXODRSNY0CYP4RFI4AB25BELSYRDM">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDA1FPDSKHEN3QO5V43KXL4XF2VHOKMABO3KSI2WJM30UWQXMGHVQP">SMD Neck-Down Constraint (Percent=70%) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDIHF4SRTLYYASNKHUOVTILOKPHEOPPH1REQWC0IIFWYRPDEVCG4BI">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1GUS5KEP3Y1QPRUORVJAMMEGAJ1PO0CMJEVUUTGOMJ3W1KT5WISE">Hole Size Constraint (Min=0.025mm) (Max=3.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOW1DGRT4FILOHFPJ5XYV0RPLZDHC2UPEJS44FVK2CTA22DVIMZF">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDZ52WWFDGHGJ4GJ03DEIKFIL11OWARBTHZCLES1H3K2BHZEIW5M1">Minimum Solder Mask Sliver (Gap=0.136mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDHKERXQZABXEFBHUFNYQNQUYQ5X5UC0SWP4YO3HIK0ZC0EOUNIFL">Silk To Solder Mask (Clearance=0.104mm) (IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID2H2QNPHDPRV210JPO1X0IWDSCJSBDRUFZBRIACXPXAS34XDS3DE">Silk to Silk (Clearance=0.154mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLAWO1D3FFAKSIRJAENEUVN2WMJH1GPNBIMX0SICYIDMB4MNLAPQ">Net Antennae (Tolerance=0.1mm) (All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDBNXEYFSRZEIVDOOLIVC5UTLHSJ43DXJX4ZMHCNLK2B5ASSPAKBQH">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">6</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Waived Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNKH5WRQUGHGCRQYPUDPDH1O2FPHSJCNQTSDJ3EB0JPRA3RYVXBB">Clearance Constraint (Gap=0.07mm) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPODNIHE2AR5TEPE3XSKD3ONV2PYZROSGKZPZITOQFZ02JG0QMEIF">Net Antennae (Tolerance=0.1mm) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">6</td>
+</tr>
+</table><br><a name="ID2DDZEY02PNQXH0DLTH0AGTOFH3SKLZ2CR12WGFANBHBRG5WDNBC"><h2>Rule Violations</h2></a><a name="IDRCWV44DTLRYRPQ51ABAW32W2SDU2PENY2LQYTTGLMS3PCJGJB0JD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3116.366mil|Location2.X=3395.316mil|Location1.Y=3308.717mil|Location2.Y=4240.944mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3116.366mil|Location2.X=3395.316mil|Location1.Y=3308.717mil|Location2.Y=4240.944mil|Absolute=True">Un-Routed Net Constraint: Net NetIC5_D2 Between Arc (81.696mm,86.414mm) on Top Layer And Pad IC5-D2(83.701mm,105.18mm) on Top Layer [Unplated] </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4229.212mil|Location2.X=4429.212mil|Location1.Y=2863.788mil|Location2.Y=3063.788mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4229.212mil|Location2.X=4429.212mil|Location1.Y=2863.788mil|Location2.Y=3063.788mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Track (109.962mm,75.28mm)(110.943mm,74.299mm) on Bottom Layer And Track (109.962mm,75.28mm)(109.962mm,76.962mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4244.212mil|Location2.X=4450.394mil|Location1.Y=3093.212mil|Location2.Y=3291.559mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4244.212mil|Location2.X=4450.394mil|Location1.Y=3093.212mil|Location2.Y=3291.559mil|Absolute=True">Un-Routed Net Constraint: Net NetC7_2 Between Track (87.655mm,103.795mm)(110.343mm,81.108mm) on Bottom Layer And Track (110.5mm,81.066mm)(110.5mm,82mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2931.486mil|Location2.X=3131.496mil|Location1.Y=3890.63mil|Location2.Y=4115.748mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2931.486mil|Location2.X=3131.496mil|Location1.Y=3890.63mil|Location2.Y=4115.748mil|Absolute=True">Un-Routed Net Constraint: Net NetIC4_31 Between Track (77mm,101.362mm)(77mm,101.362mm) on Top Layer And Track (77mm,102mm)(81.436mm,102mm) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDLAWO1D3FFAKSIRJAENEUVN2WMJH1GPNBIMX0SICYIDMB4MNLAPQ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Net Antennae (Tolerance=0.1mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3025.634mil|Location2.X=3043.48mil|Location1.Y=4009.886mil|Location2.Y=4034.615mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3025.634mil|Location2.X=3043.48mil|Location1.Y=4009.886mil|Location2.Y=4034.615mil|Absolute=True">Net Antennae: Track (77mm,102mm)(81.436mm,102mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3388.841mil|Location2.X=3406.687mil|Location1.Y=4142.424mil|Location2.Y=4167.154mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3388.841mil|Location2.X=3406.687mil|Location1.Y=4142.424mil|Location2.Y=4167.154mil|Absolute=True">Net Antennae: Track (84.395mm,105.366mm)(86.225mm,105.366mm) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID5YAMCY2MNGLGC3Y1OLTEAZIZLBPSJFFYPIRO1VBLWUR0CGCC13GE"><h2>Waived Violations</h2></a><a name="IDNKH5WRQUGHGCRQYPUDPDH1O2FPHSJCNQTSDJ3EB0JPRA3RYVXBB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="waived">Clearance Constraint (Gap=0.07mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1432.951mil|Location2.X=1435.789mil|Location1.Y=3776.081mil|Location2.Y=3778.919mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1432.951mil|Location2.X=1435.789mil|Location1.Y=3776.081mil|Location2.Y=3778.919mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.07mm) Between Arc (35.433mm,95.948mm) on Keep-Out Layer And Pad DS1-SH1(35.433mm,95.948mm) on Multi-Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:37:58 PM</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2632.952mil|Location2.X=2635.789mil|Location1.Y=3776.081mil|Location2.Y=3778.919mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2632.952mil|Location2.X=2635.789mil|Location1.Y=3776.081mil|Location2.Y=3778.919mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.07mm) Between Arc (65.913mm,95.948mm) on Keep-Out Layer And Pad DS1-SH2(65.913mm,95.948mm) on Multi-Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:38:04 PM</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDPODNIHE2AR5TEPE3XSKD3ONV2PYZROSGKZPZITOQFZ02JG0QMEIF"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="waived">Net Antennae (Tolerance=0.1mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.681mil|Location2.X=4341.984mil|Location1.Y=2957.256mil|Location2.Y=2984.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.681mil|Location2.X=4341.984mil|Location1.Y=2957.256mil|Location2.Y=2984.389mil|Absolute=True">Net Antennae: Track (109.962mm,75.28mm)(109.962mm,76.962mm) on Top Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:37:11 PM</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.681mil|Location2.X=4341.984mil|Location1.Y=2957.256mil|Location2.Y=2984.389mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4322.681mil|Location2.X=4341.984mil|Location1.Y=2957.256mil|Location2.Y=2984.389mil|Absolute=True">Net Antennae: Track (109.962mm,75.28mm)(110.943mm,74.299mm) on Bottom Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:37:32 PM</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6515.851mil|Location2.X=6535.154mil|Location1.Y=3953.468mil|Location2.Y=3980.601mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=6515.851mil|Location2.X=6535.154mil|Location1.Y=3953.468mil|Location2.Y=3980.601mil|Absolute=True">Net Antennae: Track (165.669mm,100.584mm)(165.744mm,101.09mm) on Top Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:37:42 PM</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4337.681mil|Location2.X=4356.984mil|Location1.Y=3186.68mil|Location2.Y=3213.813mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4337.681mil|Location2.X=4356.984mil|Location1.Y=3186.68mil|Location2.Y=3213.813mil|Absolute=True">Net Antennae: Track (87.655mm,103.795mm)(110.343mm,81.108mm) on Bottom Layer </acronym></a><br>Waived by COLLINS MASIMBA at 8/15/2025 9:37:47 PM</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

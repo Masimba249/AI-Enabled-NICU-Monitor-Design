@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=smart_nicu_pcb-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=smart_nicu_pcb-slotholes.txt|DrillLayers=gtl,gbl

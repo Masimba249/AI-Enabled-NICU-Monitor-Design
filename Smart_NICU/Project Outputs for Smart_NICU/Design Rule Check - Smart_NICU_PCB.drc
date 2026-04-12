@@ -1,0 +1,72 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\Collins\Desktop\Freelancer Project\Geetangali\Smart_NICU\Smart_NICU_PCB.PcbDoc
+Date     : 8/15/2025
+Time     : 10:11:03 PM
+
+Processing Rule : Clearance Constraint (Gap=0.07mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net NetIC5_D2 Between Arc (81.696mm,86.414mm) on Top Layer And Pad IC5-D2(83.701mm,105.18mm) on Top Layer [Unplated] 
+   Violation between Un-Routed Net Constraint: Net GND Between Track (109.962mm,75.28mm)(110.943mm,74.299mm) on Bottom Layer And Track (109.962mm,75.28mm)(109.962mm,76.962mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net NetC7_2 Between Track (87.655mm,103.795mm)(110.343mm,81.108mm) on Bottom Layer And Track (110.5mm,81.066mm)(110.5mm,82mm) on Top Layer 
+   Violation between Un-Routed Net Constraint: Net NetIC4_31 Between Track (77mm,101.362mm)(77mm,101.362mm) on Top Layer And Track (77mm,102mm)(81.436mm,102mm) on Top Layer 
+Rule Violations :4
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.03mm) (Max=0.5mm) (Preferred=0.12mm) (All)
+Rule Violations :0
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : SMD Neck-Down Constraint (Percent=70%) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=3.54mm) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.136mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0.104mm) (IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.154mm) (All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0.1mm) (All)
+   Violation between Net Antennae: Track (77mm,102mm)(81.436mm,102mm) on Top Layer 
+   Violation between Net Antennae: Track (84.395mm,105.366mm)(86.225mm,105.366mm) on Top Layer 
+Rule Violations :2
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+Waived Violations Of Rule : Clearance Constraint (Gap=0.07mm) (All),(All)
+   Waived Violation between Clearance Constraint: (Collision < 0.07mm) Between Arc (35.433mm,95.948mm) on Keep-Out Layer And Pad DS1-SH1(35.433mm,95.948mm) on Multi-Layer Waived by COLLINS MASIMBA at 8/15/2025 9:37:58 PM
+   Waived Violation between Clearance Constraint: (Collision < 0.07mm) Between Arc (65.913mm,95.948mm) on Keep-Out Layer And Pad DS1-SH2(65.913mm,95.948mm) on Multi-Layer Waived by COLLINS MASIMBA at 8/15/2025 9:38:04 PM
+Waived Violations :2
+
+Waived Violations Of Rule : Net Antennae (Tolerance=0.1mm) (All)
+   Waived Violation between Net Antennae: Track (109.962mm,75.28mm)(109.962mm,76.962mm) on Top Layer Waived by COLLINS MASIMBA at 8/15/2025 9:37:11 PM
+   Waived Violation between Net Antennae: Track (109.962mm,75.28mm)(110.943mm,74.299mm) on Bottom Layer Waived by COLLINS MASIMBA at 8/15/2025 9:37:32 PM
+   Waived Violation between Net Antennae: Track (165.669mm,100.584mm)(165.744mm,101.09mm) on Top Layer Waived by COLLINS MASIMBA at 8/15/2025 9:37:42 PM
+   Waived Violation between Net Antennae: Track (87.655mm,103.795mm)(110.343mm,81.108mm) on Bottom Layer Waived by COLLINS MASIMBA at 8/15/2025 9:37:47 PM
+Waived Violations :4
+
+
+Violations Detected : 6
+Waived Violations : 6
+Time Elapsed        : 00:00:00

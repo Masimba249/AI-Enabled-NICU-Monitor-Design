@@ -1,0 +1,11 @@
+Output: Generates pick and place files
+Type  : Pick Place
+From  : Variant [[No Variations]] of Project [Smart_NICU.PrjPcb]
+   Generated File[Pick Place for Smart_NICU_PCB.txt]
+   Generated File[Pick Place for Smart_NICU_PCB.csv]
+
+
+Files Generated   : 2
+Documents Printed : 0
+
+Finished Output Generation At 10:34:47 PM On 8/15/2025

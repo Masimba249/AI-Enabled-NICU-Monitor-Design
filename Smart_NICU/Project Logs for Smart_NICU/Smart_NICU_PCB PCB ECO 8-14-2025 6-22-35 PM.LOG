@@ -1,0 +1,19 @@
+Removed Pin From Net: NetName=GND Pin=MP2-1
+Removed Pin From Net: NetName=GND Pin=MP2-1
+Add Component: Footprint Not Found BAT_1023
+Add Component: Footprint Not Found MODULE_4311
+Add Pin To Net: Unknown Pin: Pin BT1-N1
+Add Pin To Net: Unknown Pin: Pin BT1-N2
+Add Pin To Net: Unknown Pin: Pin BT1-P1
+Add Pin To Net: Unknown Pin: Pin BT1-P2
+Add Pin To Net: Unknown Pin: Pin DS1-1
+Add Pin To Net: Unknown Pin: Pin DS1-2
+Add Pin To Net: Unknown Pin: Pin DS1-3
+Add Pin To Net: Unknown Pin: Pin DS1-4
+Add Pin To Net: Unknown Pin: Pin DS1-5
+Add Pin To Net: Unknown Pin: Pin DS1-6
+Add Pin To Net: Unknown Pin: Pin DS1-7
+Add Pin To Net: Unknown Pin: Pin DS1-8
+Add Pin To Net: Unknown Pin: Pin DS1-9
+Add Pin To Net: Unknown Pin: Pin DS1-10
+Add Pin To Net: Unknown Pin: Pin DS1-11

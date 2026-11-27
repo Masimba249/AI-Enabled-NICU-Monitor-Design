@@ -1,0 +1,17 @@
+# simulation outputs
+fpga/sim/*.vvp
+fpga/sim/*.txt
+fpga/sim/*.log
+fpga/sim/*.vcd
+fpga/sim/run_*/
+fpga/sim/nojit/
+fpga/sim/modeltest/
+# vivado
+fpga/build/
+fpga/.Xil/
+*.jou
+*.str
+# python
+__pycache__/
+analysis/results/*.npz
+host/*.npy

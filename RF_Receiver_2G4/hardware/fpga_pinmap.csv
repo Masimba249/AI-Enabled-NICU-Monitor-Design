@@ -1,0 +1,28 @@
+Port,Direction,IOSTANDARD,Bank,Pin-type requirement,Connects to,PACKAGE_PIN (fill from layout)
+adc_dco_p/n,in,LVDS_25 DIFF_TERM,15 (VCCO 2.5V),MRCC_P/N pair (SRCC acceptable),U8 DCO+/DCO-,TBD
+adc_d_p/n[0],in,LVDS_25 DIFF_TERM,15,any _P/_N pair same bank as DCO,U8 D1/D0 +/-,TBD
+adc_d_p/n[1],in,LVDS_25 DIFF_TERM,15,any pair,U8 D3/D2 +/-,TBD
+adc_d_p/n[2],in,LVDS_25 DIFF_TERM,15,any pair,U8 D5/D4 +/-,TBD
+adc_d_p/n[3],in,LVDS_25 DIFF_TERM,15,any pair,U8 D7/D6 +/-,TBD
+adc_d_p/n[4],in,LVDS_25 DIFF_TERM,15,any pair,U8 D9/D8 +/-,TBD
+adc_d_p/n[5],in,LVDS_25 DIFF_TERM,15,any pair,U8 D11/D10 +/-,TBD
+adc_d_p/n[6],in,LVDS_25 DIFF_TERM,15,any pair,U8 D13/D12 +/-,TBD
+adc_d_p/n[7],in,LVDS_25 DIFF_TERM,15,any pair,U8 D15/D14 +/-,TBD
+adc_or_p/n,in,LVDS_25 DIFF_TERM,15,any pair,U8 OR+/OR-,TBD
+clk100_i,in,LVCMOS33,14 or 34,MRCC (single-ended P pin),Y2,TBD
+spi_sclk,out,LVCMOS33,34,any,U8 SCLK + U5/U6 CLK + U2 CLK (series 33R each branch),TBD
+spi_mosi,out,LVCMOS33,34,any,U5/U6 DATA + U2 SERIN,TBD
+adc_sdio,inout,LVCMOS33,34,any,U8 SDIO (10k pull-down at ADC),TBD
+adc_csb,out,LVCMOS33,34,any,U8 CSB (10k pull-up),TBD
+adc_pdwn,out,LVCMOS33,34,any,U8 PDWN,TBD
+clk_le,out,LVCMOS33,34,any,U6 LE,TBD
+lo_le,out,LVCMOS33,34,any,U5 LE,TBD
+dsa_le,out,LVCMOS33,34,any,U2 LE,TBD
+synth_ce,out,LVCMOS33,34,any,U5 CE + U6 CE (10k pull-down),TBD
+clk_ld_i,in,LVCMOS33,34,any,U6 LD,TBD
+lo_ld_i,in,LVCMOS33,34,any,U5 LD,TBD
+rf_en,out,LVCMOS33,34,any,U17 EN (10k pull-down),TBD
+uart_rx_i,in,LVCMOS33,14 or 34,any,U11 TXD,TBD
+uart_tx_o,out,LVCMOS33,14 or 34,any,U11 RXD,TBD
+led[3:0],out,LVCMOS33,14 or 34,any,D3-D6 via 330R,TBD
+(config),-,LVCMOS33,0/14,dedicated,QSPI flash D0-D3/CS/CCLK; M[2:0]=001 (master SPI); PROGRAM_B/INIT_B/DONE pull-ups,dedicated

@@ -1,0 +1,6 @@
+Half-band: 19 taps, 11 non-zero -> 6 multipliers per rail (symmetric)
+Decim-3 FIR: 36 taps
+Composite passband ripple (|f| <= 9 MHz): 0.001 dB
+Composite droop at 10 MHz: 0.01 dB
+Worst alias rejection into |f| <= 10 MHz: 90.2 dB
+Mixer image (+60 MHz @240 MSPS) rejection: 94.1 dB

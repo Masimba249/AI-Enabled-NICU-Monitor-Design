@@ -1,0 +1,36 @@
+Ref,Qty,Function,Part number (primary),Package,Key spec / value,Alternates / notes
+J1,1,RF input,SMA edge-launch 50R (Amphenol 132134 or eq.),Edge SMA,DC-6 GHz,Match launch footprint to 0.34 mm GCPW
+D1,1,RF ESD,Infineon ESD101-B1-02ELS,TSSLP-2,0.1 pF,Low-C ESD on antenna port
+FL1,1,RF preselector 1,Johanson 2450BP15B100,0805 ceramic,2.40-2.50 GHz IL~1.5 dB,Qorvo/Murata 2.45 GHz SAW/BAW BPF acceptable; verify image (2.71-2.77 GHz) rejection >=40 dB
+U1,1,LNA,HMC8410LP2FE,LFCSP-6 2x2,G 19.5 dB NF 1.1 dB OIP3 +33 dBm 5V/65mA,Bias inductor + decoupling per datasheet eval board
+U2,1,Step attenuator,HMC624ALP4E,LFCSP-24 4x4,0.5 dB x 63 serial,Serial mode (P/S strap); control is active-low - verify truth table
+FL2,1,RF preselector 2,Johanson 2450BP15B100,0805 ceramic,as FL1,
+U3,1,Optional 2nd gain stage (DNP),HMC8410LP2FE,LFCSP-6,as U1,DNP by default; R_BYP 0R fitted. Fit for NF 3.3 dB / IIP3 -10 dBm
+U4,1,Down-mixer,ADL5801ACPZ,LFCSP-24 4x4,10 MHz-6 GHz active mixer IIP3 ~+25 dBm,IF outputs pulled up with 2x 470 nH to +5V_RF
+U5,1,LO synthesiser,ADF4351BCPZ,LFCSP-32 5x5,LO 2562-2622 MHz frac-N PFD 20 MHz,Loop filter: start from ADIsimPLL (Icp 2.5 mA; BW ~40 kHz)
+U6,1,ADC clock synthesiser,ADF4351BCPZ,LFCSP-32 5x5,240 MHz = 3840/16 INT-N,Loop filter BW ~100 kHz for lowest jitter; option: LMK61E2 footprint
+Y1,1,Reference,40 MHz TCXO 0.5 ppm 3.3V clipped sine,2520,shared by U5/U6,AC-coupled star to both REFIN
+U7,1,IF amplifier,ADL5562ACPZ,LFCSP-16 3x3,15.5 dB mode 3.3V,Gain strap: both input pairs paralleled
+FLx,1 set,IF roofing filter,discrete LC (see analysis/results/rf_budget.txt),0402 C + 0603 L,3-resonator top-C 132-170 MHz,L: Coilcraft 0603HP-68N; C: C0G 2%
+FLy,1 set,Anti-alias filter,discrete LC,0402 C + 0603 L,4-resonator top-C 132-170 MHz,
+U8,1,ADC,AD9467BCPZ-250,LFCSP-72 10x10,16-bit 250 MSPS DDR LVDS,Run at 240 MSPS; AVDD1 1.8 V / AVDD2 3.3 V / DRVDD 1.8 V / SPIVDD 3.3 V
+U9,1,FPGA,XC7A35T-1FTG256C,FTG256 1.0 mm BGA,33k LC 90 DSP 50 BRAM,XC7A50T same footprint for more headroom
+U10,1,Config flash,IS25LP128F-JBLE,SOIC-8 / WSON-8,128 Mbit QSPI,S25FL128S
+Y2,1,FPGA clock,SiT8008BI 100 MHz 3.3V,2016,+-25 ppm,
+U11,1,USB-UART,FT230XS-R,SSOP-16,up to 3 Mbaud,Firmware uses 2 Mbaud
+J2,1,USB,USB-C receptacle (USB2 only),SMD,5.1k CC pull-downs,
+J3,1,JTAG,2x7 2.0 mm Xilinx header,THT,,Or Tag-Connect TC2050
+J4,1,Power input,2.1 mm barrel jack,THT,9-15 V DC 1.5 A,
+F1/D2/Q1,1 set,Input protection,1.5 A PTC + SMBJ15A TVS + P-MOSFET reverse protection,,,
+U12,1,Buck 1.0 V VCCINT/VCCBRAM,TPS62130ARGT,QFN-16 3x3,3 A,Sequenced first
+U13,1,Buck 3.3 V digital,TPS62130ARGT,QFN-16,3 A,
+U14,1,Buck 2.3 V pre-reg,TPS62130ARGT,QFN-16,3 A,Feeds 1.8 V LDOs
+U15,1,Buck 3.8 V pre-reg,TPS62130ARGT,QFN-16,3 A,Feeds 3.3 V analog/PLL LDOs
+U16,1,Buck 5.6 V pre-reg,TPS62130ARGT,QFN-16,3 A,Feeds +5V_RF LDO
+U17,1,LDO +5V_RF (LNA/mixer),LT3045EDD,DFN-10,500 mA 0.8 uVrms,EN from FPGA rf_en
+U18,1,LDO 3.3V_PLL (U5/U6/Y1),LT3045EDD,DFN-10,500 mA,
+U19,1,LDO 3.3V_A (ADC AVDD2/U7/U2),LT3045EDD,DFN-10,500 mA,
+U20,1,LDO 1.8V_A (ADC AVDD1),LT3045EDD,DFN-10,500 mA,
+U21,1,LDO 1.8V_D (ADC DRVDD + FPGA VCCAUX),TLV75518PDBV,SOT-23-5,500 mA,
+U22,1,LDO 2.5V (FPGA bank 15 VCCO),TLV75525PDBV,SOT-23-5,500 mA,
+D3-D6,4,Status LEDs,green 0603,0603,,init_done / init_err / armed / heartbeat
